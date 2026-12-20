@@ -303,7 +303,52 @@ footer {
   </div>
 </section>
 
+<style>
+#clients {
+  border-top: 1px solid #ccc;
+}
 
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+}
+
+.client-name {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #dedbd6;
+  padding: 20px;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+</style>
+
+<section id="clients">
+  <h2>Selected Clients & Projects</h2>
+
+  <div class="client-grid">
+
+    <div class="client-name">Visit Qatar</div>
+    <div class="client-name">Toblerone</div>
+    <div class="client-name">McDonald's</div>
+    <div class="client-name">Galeries Lafayette</div>
+    <div class="client-name">Printemps</div>
+    <div class="client-name">Dan John</div>
+    <div class="client-name">LePub Milano</div>
+    <div class="client-name">Hamad International Airport</div>
+    <div class="client-name">Talabat</div>
+    <div class="client-name">Doha Festival City</div>
+    <div class="client-name">The Pearl Qatar</div>
+    <div class="client-name">Ali Bin Ali</div>
+    <div class="client-name">Run of the Mill</div>
+    <div class="client-name">Velo Qatar</div>
+
+  </div>
+</section>
 <section id="about" class="about">
   <h2>About me</h2>
 

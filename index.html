@@ -346,7 +346,10 @@ footer {
     <div class="client-name">Printemps x AhliBank Qatar</div>
     <div class="client-name">Dan John</div>
     <div class="client-name">Tropicfeel</div>
-    <div class="client-name">Hamad International Airport</div>
+    <button type="button" class="client-name client-video" data-video="videos/HIA.mp4.MP4">
+  Hamad International Airport
+  <span>▶</span>
+</button>
     <div class="client-name">Talabat</div>
     <div class="client-name">Doha Festival City</div>
     <div class="client-name">Printemps x Doha Oasis</div>
@@ -589,6 +592,80 @@ viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') {
     showPhoto(currentPhoto + 1);
   }
+});
+</script>
+  <style>
+.client-video {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.3s;
+}
+
+.client-video:hover {
+  background: #eae8e3;
+}
+
+.client-video span {
+  font-size: 13px;
+}
+
+#campaignDialog {
+  margin: auto;
+  width: min(95vw, 1000px);
+  background: transparent;
+  border: none;
+  padding: 15px;
+}
+
+#campaignDialog::backdrop {
+  background: rgba(0,0,0,0.96);
+}
+
+#campaignVideo {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+}
+
+#closeCampaign {
+  display: block;
+  margin: 0 0 15px auto;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+}
+</style>
+
+<dialog id="campaignDialog" aria-label="Campaign video">
+  <button id="closeCampaign" aria-label="Close">×</button>
+  <video id="campaignVideo" controls playsinline preload="none"></video>
+</dialog>
+
+<script>
+const campaignDialog = document.getElementById('campaignDialog');
+const campaignVideo = document.getElementById('campaignVideo');
+
+document.querySelectorAll('.client-video').forEach(client => {
+  client.addEventListener('click', () => {
+    campaignVideo.src = client.dataset.video;
+    campaignDialog.showModal();
+    campaignVideo.play().catch(() => {});
+  });
+});
+
+document.getElementById('closeCampaign').onclick = () => {
+  campaignDialog.close();
+};
+
+campaignDialog.addEventListener('close', () => {
+  campaignVideo.pause();
+  campaignVideo.removeAttribute('src');
+  campaignVideo.load();
 });
 </script>
 </body>

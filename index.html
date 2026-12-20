@@ -369,6 +369,141 @@ footer {
 <footer>
   ©️ 2026 EMILIO VEGA
 </footer>
+<style>
+header {
+  position: sticky;
+  top: 0;
+  background: #f7f6f3;
+  border-bottom: 1px solid #e4e2de;
+  z-index: 20;
+}
 
+section {
+  scroll-margin-top: 100px;
+}
+
+.gallery a {
+  cursor: zoom-in;
+}
+
+#lightbox {
+  background: transparent;
+  border: none;
+  color: white;
+  margin: auto;
+  padding: 16px;
+  width: min(96vw, 1100px);
+  max-width: none;
+}
+
+#lightbox::backdrop {
+  background: rgba(0,0,0,0.96);
+}
+
+#lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: auto;
+  object-fit: contain;
+}
+
+.viewer-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+}
+
+.viewer-controls button {
+  background: transparent;
+  color: white;
+  border: 1px solid #777;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#closeViewer {
+  display: block;
+  margin: 0 0 15px auto;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 16px;
+    gap: 12px;
+  }
+}
+</style>
+
+<dialog id="lightbox" aria-label="Portfolio photographs">
+  <button id="closeViewer" aria-label="Close">×</button>
+
+  <img id="viewerImage" src="" alt="Emilio Vega portfolio">
+
+  <div class="viewer-controls">
+    <button id="previousPhoto" aria-label="Previous photo">←</button>
+    <span id="photoCount"></span>
+    <button id="nextPhoto" aria-label="Next photo">→</button>
+  </div>
+</dialog>
+
+<script>
+const portfolioPhotos = Array.from(
+  document.querySelectorAll('.gallery a')
+);
+
+const viewer = document.getElementById('lightbox');
+const viewerImage = document.getElementById('viewerImage');
+const photoCount = document.getElementById('photoCount');
+
+let currentPhoto = 0;
+
+function showPhoto(index) {
+  currentPhoto = (index + portfolioPhotos.length)
+    % portfolioPhotos.length;
+  viewerImage.src = portfolioPhotos[currentPhoto].href;
+  photoCount.textContent =
+    (currentPhoto + 1) + ' / ' + portfolioPhotos.length;
+}
+
+portfolioPhotos.forEach((photo, index) => {
+  photo.addEventListener('click', function(event) {
+    event.preventDefault();
+    showPhoto(index);
+    viewer.showModal();
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+document.getElementById('closeViewer').onclick =
+  () => viewer.close();
+
+document.getElementById('previousPhoto').onclick =
+  () => showPhoto(currentPhoto - 1);
+
+document.getElementById('nextPhoto').onclick =
+  () => showPhoto(currentPhoto + 1);
+
+viewer.addEventListener('close', () => {
+  document.body.style.overflow = '';
+});
+
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') {
+    showPhoto(currentPhoto - 1);
+  }
+  if (event.key === 'ArrowRight') {
+    showPhoto(currentPhoto + 1);
+  }
+});
+</script>
 </body>
 </html>

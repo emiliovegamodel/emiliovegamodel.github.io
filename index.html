@@ -107,14 +107,21 @@ h2 {
 }
 
 .gallery {
-  columns: 3;
-  column-gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
 }
 
 .gallery a {
   display: block;
-  break-inside: avoid;
-  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
 }
 
 .gallery img {

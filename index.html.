@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emilio Vega | Model</title>
+
+<style>
+body {
+    margin: 0;
+    background: #111111;
+    color: #ffffff;
+    font-family: Helvetica, Arial, sans-serif;
+    text-align: center;
+}
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+h1 {
+    font-size: clamp(40px, 8vw, 80px);
+    letter-spacing: 8px;
+    font-weight: 300;
+    margin: 0;
+}
+p {
+    color: #aaaaaa;
+    letter-spacing: 4px;
+}
+a {
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+    padding: 10px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<main>
+    <h1>EMILIO VEGA</h1>
+    <p>FASHION & COMMERCIAL MODEL</p>
+    <a href="https://www.instagram.com/emiliovega9/">
+        Instagram
+    </a>
+</main>
+</body>
+</html>
